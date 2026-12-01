@@ -1528,3 +1528,7 @@
 @media (min-width: 768px) and (max-width: 1023px) {
   .av-hero-right .av-btn { padding: 0 20px; letter-spacing: 0.1em; }
 }
+/* Keep every nav label on one line; drop the social icons from the bar where space is tight (they stay in Contact and the footer). */
+.av-header .primary-nav a { white-space: nowrap; }
+@media (min-width: 860px) and (max-width: 1439px) { .av-header .header-socials { display: none; } }
+@media (min-width: 1280px) and (max-width: 1439px) { .av-header .primary-nav { gap: clamp(16px,1.6vw,26px); } }
