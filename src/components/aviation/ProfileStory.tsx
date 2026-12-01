@@ -14,7 +14,7 @@ gsap.registerPlugin(ScrollTrigger);
  * Chapter 1 — Profile. The original About content, word for word, with the portrait framed in a
  * cabin-window arch over a dusk apron, and the facts presented as a boarding pass.
  */
-export function ProfileStory() {
+export function ProfileStory({ withPass = true }: { withPass?: boolean } = {}) {
   const motion = useMotionPreference();
   const rootRef = useRef<HTMLElement>(null);
 
@@ -44,7 +44,7 @@ export function ProfileStory() {
           scrollTrigger: { trigger: el, start: 'top 85%', once: true },
         });
       });
-      gsap.from('[data-pass]', {
+      if (withPass) gsap.from('[data-pass]', {
         opacity: 0,
         y: 60,
         rotate: -1.5,
@@ -54,7 +54,7 @@ export function ProfileStory() {
       });
     }, root);
     return () => ctx.revert();
-  }, [motion]);
+  }, [motion, withPass]);
 
   return (
     <section ref={rootRef} id="about" className="av-section av-profile" aria-labelledby="about-title">
@@ -116,8 +116,8 @@ export function ProfileStory() {
         </div>
       </div>
 
-      {/* Facts as a boarding pass */}
-      <div className="av-container">
+      {/* Facts as a boarding pass (the v2 home page shows it as its own chapter, flight/BoardingPass). */}
+      {withPass && <div className="av-container">
         <article className="av-pass" data-pass aria-label="Profile summary">
           <div className="av-pass-main">
             <header className="av-pass-head">
@@ -148,7 +148,7 @@ export function ProfileStory() {
             <span className="av-barcode" />
           </div>
         </article>
-      </div>
+      </div>}
     </section>
   );
 }

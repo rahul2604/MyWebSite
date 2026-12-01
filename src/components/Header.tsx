@@ -21,7 +21,7 @@ export function Header({ onPmp, onHome = false, onSupport = false, theme, onTogg
   const themeLabel = theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
   const closeMenu = () => setMenuOpen(false);
   const { hidden, scrolled } = useAutoHideHeader(menuOpen);
-  const overDark = useOverDarkScene(onHome);
+  const overDark = useOverDarkScene(onHome, theme);
 
   // RM logo: go to the homepage ("/") from any view, then scroll smoothly to the top.
   const goHome = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -88,12 +88,26 @@ export function Header({ onPmp, onHome = false, onSupport = false, theme, onTogg
         </div>
       </nav>
       <div className="header-actions">
-        <button className="theme-toggle" type="button" onClick={onToggleTheme} aria-label={themeLabel} title={themeLabel}>
-          <span className="tt-opt tt-sun" aria-hidden="true">
-            <SunIcon />
+        <button
+          className={theme === 'dark' ? 'lever-toggle is-dark' : 'lever-toggle'}
+          type="button"
+          role="switch"
+          aria-checked={theme === 'dark'}
+          onClick={onToggleTheme}
+          aria-label="Dark mode"
+          title={themeLabel}
+        >
+          <span className="lever-slot" aria-hidden="true">
+            <span className="lever-hint lever-hint-sun">
+              <SunIcon />
+            </span>
+            <span className="lever-hint lever-hint-moon">
+              <MoonIcon />
+            </span>
           </span>
-          <span className="tt-opt tt-moon" aria-hidden="true">
-            <MoonIcon />
+          <span className="lever-arm" aria-hidden="true">
+            <span className="lever-stick" />
+            <span className="lever-ball" />
           </span>
         </button>
         <div className="header-socials">
@@ -126,7 +140,7 @@ export function Header({ onPmp, onHome = false, onSupport = false, theme, onTogg
  * True while the top of the viewport is over one of the home page's always-dark cinematic scenes
  * (marked with data-dark-scene), so the bar can switch to light text in the light theme too.
  */
-function useOverDarkScene(enabled: boolean) {
+function useOverDarkScene(enabled: boolean, theme: Theme) {
   const [over, setOver] = useState(enabled);
   useEffect(() => {
     if (!enabled) {
@@ -138,7 +152,10 @@ function useOverDarkScene(enabled: boolean) {
       raf = 0;
       const scenes = document.querySelectorAll<HTMLElement>('[data-dark-scene]');
       let hit = false;
+      const light = theme === 'light';
       scenes.forEach((el) => {
+        // data-dark-scene="theme": dark only in the dark theme (the light theme repaints it).
+        if (light && el.dataset.darkScene === 'theme') return;
         const r = el.getBoundingClientRect();
         if (r.top <= 40 && r.bottom >= 40) hit = true;
       });
@@ -155,6 +172,6 @@ function useOverDarkScene(enabled: boolean) {
       window.removeEventListener('resize', onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [enabled]);
+  }, [enabled, theme]);
   return over;
 }

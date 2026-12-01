@@ -165,7 +165,7 @@ export function FlightHero() {
   const reduced = motion === 'reduced';
 
   return (
-    <section ref={rootRef} id="journey" className={reduced ? 'fh is-static' : 'fh'} aria-label="Rahul Mehra — introduction" data-dark-scene>
+    <section ref={rootRef} id="journey" className={reduced ? 'fh is-static' : 'fh'} aria-label="Rahul Mehra — introduction" data-dark-scene="theme">
       <div className="fh-stage" data-fh-stage style={reduced ? { backgroundImage: `url(${sky})` } : undefined}>
         <div className="fh-sky" data-fh-sky aria-hidden="true">
           <img src={sky} srcSet={`${skySmall} 1000w, ${sky} 2200w`} sizes="100vw" alt="" decoding="async" />

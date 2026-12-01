@@ -33,3 +33,16 @@ get calm, stacked panels until they turn animations on.
 ## Photos
 `src/assets/v2/`: window peaks (Unsplash photo-1454496522488), sky (photo-1513002749550), study desk for the PMP card
 (photo-1434030216411) — Unsplash License, downloaded and compressed to WebP. Rahul's portraits are the existing site photos.
+
+## Round 2 (owner feedback, 2 Dec 2026)
+Home order: FlightHero → **BoardingPass** (issued from a slot, stub tears, stamped) → About (ProfileStory, photo + text,
+pass moved out) → **Services** (two neon cards: PMP learning hours 32 h / 18 modules / 69 lessons / 511 questions from
+the course's own page, and Coaching "Coming soon" radar; then an appointment card with a call emblem → `#coaching`) →
+**FlightPlan** (scroll-flown route through five profile waypoints; not a dated timeline) → **ReelsCabin** (Instagram
+reels behind windows 11A–14A; swipe/drag/arrows; opens Instagram's embed in a dialog) → **Reading** (LinkedIn neon cards
++ connect card; books as an arc focus carousel) → contact → Earth (closing scene) → **SiteFooter** (all views).
+- Removed: the notepad photo and its Offerings section; the destinations WindowSeat gallery is no longer on the page
+  (component kept). Old Footer kept in components/ but no longer rendered.
+- "Book a schedule" pill is glass and shows only on the opening scene.
+- Theme: lever toggle (role="switch"), dark default, saved in `rm-theme`; v2 tokens in `styles/flight-2.css`.
+  Scenes marked `data-dark-scene="theme"` are dark only in the dark theme (header contrast follows).

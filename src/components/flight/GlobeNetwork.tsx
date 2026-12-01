@@ -127,7 +127,7 @@ export function GlobeNetwork() {
         scrollTrigger: {
           trigger: root,
           start: 'top top',
-          end: () => `+=${window.innerHeight * 5}`,
+          end: () => `+=${window.innerHeight * 3.6}`,
           scrub: 0.8,
           pin: '[data-gn-stage]',
           invalidateOnRefresh: true,

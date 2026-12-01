@@ -1,14 +1,16 @@
 import { AdminApp } from './admin/AdminApp';
 import { FinalApproach } from './components/aviation/FinalApproach';
-import { InflightReading } from './components/aviation/InflightReading';
 import { ProfileStory } from './components/aviation/ProfileStory';
 import { FlightHero } from './components/flight/FlightHero';
+import { BoardingPass } from './components/flight/BoardingPass';
+import { FlightPlan } from './components/flight/FlightPlan';
 import { GlobeNetwork } from './components/flight/GlobeNetwork';
-import { Offerings } from './components/flight/Offerings';
-import { LocalClock, ScheduleDock } from './components/flight/ScheduleDock';
+import { Reading } from './components/flight/Reading';
+import { ReelsCabin } from './components/flight/ReelsCabin';
+import { ScheduleDock } from './components/flight/ScheduleDock';
+import { Services } from './components/flight/Services';
+import { SiteFooter } from './components/flight/SiteFooter';
 import { SiteIntro } from './components/aviation/SiteIntro';
-import { WindowSeat } from './components/aviation/WindowSeat';
-import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { CoachingPage } from './coaching/CoachingPage';
 import { ChatWidget } from './contact/ChatWidget';
@@ -19,8 +21,10 @@ import { useTheme } from './hooks/useTheme';
 
 /*
  * Version B v2 (branch redesign/aviation-v2): runway takeoff → cabin window → sky → the midnight
- * airliner → two offerings → the dotted Earth → profile → window seat → reading → contact.
- * The v1 chapters (CinematicHero, GlobeRoutes, ServicesBoard) are kept in components/aviation.
+ * airliner → boarding pass → about me → services (+ appointment) → flight plan → reels cabin →
+ * reading → contact → the dotted Earth → footer.
+ * The v1 chapters (CinematicHero, GlobeRoutes, ServicesBoard, WindowSeat, InflightReading) and the
+ * old Footer are kept in components/ for reference.
  *
  * Earlier Version B notes: the cinematic aviation redesign. The home page is told as a flight in chapters:
  * runway takeoff (SiteIntro) → through the cabin window (CinematicHero) → profile → the 3D Earth →
@@ -41,13 +45,14 @@ export default function App() {
       {onHome && (
         <main id="main">
           <FlightHero />
-          <Offerings />
-          <GlobeNetwork />
-          <ProfileStory />
-          <WindowSeat />
-          <InflightReading />
+          <BoardingPass />
+          <ProfileStory withPass={false} />
+          <Services />
+          <FlightPlan />
+          <ReelsCabin />
+          <Reading />
           <FinalApproach />
-          <LocalClock />
+          <GlobeNetwork />
         </main>
       )}
 
@@ -59,7 +64,7 @@ export default function App() {
       </div>
 
       {onHome && <ScheduleDock />}
-      <Footer />
+      <SiteFooter />
       <ChatWidget context={view === 'admin' ? null : view === 'coaching' ? 'services' : view === 'pmp' ? 'course' : view === 'support' ? 'support' : 'home'} />
     </div>
   );
