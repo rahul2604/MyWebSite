@@ -23,7 +23,8 @@ const sun = new THREE.DirectionalLight('#fff4e5', 2.2);
 sun.position.set(4, 10, -3);
 scene.add(sun, new THREE.HemisphereLight('#cfe4ff', '#30343c', 0.6));
 
-const { group } = createAirliner();
+const livery = params.get('livery') === 'midnight' ? 'midnight' : 'classic';
+const { group } = createAirliner({ livery });
 scene.add(group);
 
 const cam = new THREE.PerspectiveCamera(30, w / h, 0.1, 100);

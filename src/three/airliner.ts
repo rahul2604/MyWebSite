@@ -13,6 +13,7 @@ const R = 0.43; // fuselage radius
 
 export const LIVERY = {
   white: '#f5f3ee',
+  black: '#0b0c10',
   red: '#b3122e',
   redDeep: '#7d0c1f',
   gold: '#c9a35b',
@@ -34,11 +35,12 @@ function canvas(w: number, h: number) {
  * Fuselage texture. x = position along the body (0 = tail, 1 = nose);
  * y = angle around it (0 and 1 = belly, 0.25 = right side, 0.5 = crown, 0.75 = left side).
  */
-function fuselageTexture() {
+function fuselageTexture(midnight = false) {
   const W = 2048;
   const H = 1024;
   const [c, g] = canvas(W, H);
-  g.fillStyle = LIVERY.white;
+  const base = midnight ? LIVERY.black : LIVERY.white;
+  g.fillStyle = base;
   g.fillRect(0, 0, W, H);
 
   // Subtle panel shading so the white is not flat.
@@ -68,8 +70,8 @@ function fuselageTexture() {
   };
   for (const bottom of [true, false]) {
     band(bottom, -0.012, LIVERY.gold); // gold pinstripe just above the red
-    band(bottom, -0.004, LIVERY.white);
-    band(bottom, 0, LIVERY.red);
+    band(bottom, -0.004, base);
+    band(bottom, 0, midnight ? LIVERY.redDeep : LIVERY.red);
   }
   // A red ribbon rises over the crown at the rear and flows into the tail fin.
   const ribbon = (inset: number, colour: string) => {
@@ -90,19 +92,31 @@ function fuselageTexture() {
     g.fill();
   };
   ribbon(-0.012, LIVERY.gold);
-  ribbon(-0.004, LIVERY.white);
-  ribbon(0, LIVERY.red);
+  ribbon(-0.004, base);
+  ribbon(0, midnight ? LIVERY.redDeep : LIVERY.red);
+  if (midnight) {
+    // A fine gold line along the crown, from the flight deck back to the ribbon (seen from above).
+    g.fillStyle = LIVERY.goldLight;
+    g.fillRect(W * 0.2, H * 0.5 - 2, W * 0.72, 4);
+    // Gold surround around the flight deck, the jet's "face" from above.
+    const deck = g.createLinearGradient(W * 0.9, 0, W, 0);
+    deck.addColorStop(0, 'rgba(201,163,91,0)');
+    deck.addColorStop(0.4, 'rgba(201,163,91,0.9)');
+    deck.addColorStop(1, 'rgba(232,207,148,0.95)');
+    g.fillStyle = deck;
+    g.fillRect(W * 0.9, H * 0.3, W * 0.07, H * 0.4);
+  }
 
   // Fade the red off the nose cone.
   const noseFade = g.createLinearGradient(W * 0.9, 0, W, 0);
-  noseFade.addColorStop(0, 'rgba(245,243,238,0)');
-  noseFade.addColorStop(1, 'rgba(245,243,238,0.92)');
+  noseFade.addColorStop(0, midnight ? 'rgba(11,12,16,0)' : 'rgba(245,243,238,0)');
+  noseFade.addColorStop(1, midnight ? 'rgba(11,12,16,0.92)' : 'rgba(245,243,238,0.92)');
   g.fillStyle = noseFade;
   g.fillRect(W * 0.9, 0, W * 0.1, H * 0.2);
   g.fillRect(W * 0.9, H * 0.8, W * 0.1, H * 0.2);
 
   // Passenger windows on both sides (x from rear to front), with door gaps.
-  g.fillStyle = LIVERY.window;
+  g.fillStyle = midnight ? '#3a3d44' : LIVERY.window;
   const doors = [0.215, 0.43, 0.66, 0.86];
   for (const side of [0.25 + 0.04, 0.75 - 0.04]) {
     const cy = (1 - side) * H; // canvas y; three flips V
@@ -111,12 +125,12 @@ function fuselageTexture() {
       roundRect(g, t * W - 4, cy - 9, 8, 18, 4);
     }
     // Doors: thin outline.
-    g.strokeStyle = 'rgba(20,23,28,0.35)';
+    g.strokeStyle = midnight ? 'rgba(201,163,91,0.35)' : 'rgba(20,23,28,0.35)';
     g.lineWidth = 2;
     for (const d of doors) g.strokeRect(d * W - 9, cy - 28, 18, 52);
   }
   // Flight-deck windows.
-  g.fillStyle = LIVERY.window;
+  g.fillStyle = midnight ? '#05060a' : LIVERY.window;
   for (const side of [0.25 + 0.075, 0.75 - 0.075]) {
     const cy = (1 - side) * H;
     g.beginPath();
@@ -259,7 +273,13 @@ export interface Airliner {
   dispose: () => void;
 }
 
-export function createAirliner(): Airliner {
+export interface AirlinerOptions {
+  /** 'classic' = white body with red belly; 'midnight' = gloss black body, gold trim and a red tail. */
+  livery?: 'classic' | 'midnight';
+}
+
+export function createAirliner({ livery = 'classic' }: AirlinerOptions = {}): Airliner {
+  const midnight = livery === 'midnight';
   const group = new THREE.Group();
   group.name = 'airliner';
   const disposables: { dispose: () => void }[] = [];
@@ -270,19 +290,27 @@ export function createAirliner(): Airliner {
 
   const bodyMat = track(
     new THREE.MeshPhysicalMaterial({
-      map: track(fuselageTexture()),
-      roughness: 0.32,
-      metalness: 0.05,
-      clearcoat: 0.8,
-      clearcoatRoughness: 0.18,
+      map: track(fuselageTexture(midnight)),
+      roughness: midnight ? 0.22 : 0.32,
+      metalness: midnight ? 0.35 : 0.05,
+      clearcoat: 1,
+      clearcoatRoughness: midnight ? 0.06 : 0.18,
     }),
   );
-  const wingMat = track(new THREE.MeshPhysicalMaterial({ color: LIVERY.metal, roughness: 0.42, metalness: 0.45, clearcoat: 0.3 }));
+  const wingMat = track(
+    new THREE.MeshPhysicalMaterial(
+      midnight
+        ? { color: '#17191e', roughness: 0.3, metalness: 0.6, clearcoat: 0.9, clearcoatRoughness: 0.12 }
+        : { color: LIVERY.metal, roughness: 0.42, metalness: 0.45, clearcoat: 0.3 },
+    ),
+  );
   const finMat = track(
     new THREE.MeshPhysicalMaterial({ map: track(finTexture()), roughness: 0.35, metalness: 0.1, clearcoat: 0.8, clearcoatRoughness: 0.2 }),
   );
-  const nacelleMat = track(new THREE.MeshPhysicalMaterial({ color: LIVERY.red, roughness: 0.3, metalness: 0.15, clearcoat: 0.9 }));
-  const lipMat = track(new THREE.MeshStandardMaterial({ color: '#e6e8eb', roughness: 0.18, metalness: 1 }));
+  const nacelleMat = track(
+    new THREE.MeshPhysicalMaterial({ color: midnight ? LIVERY.black : LIVERY.red, roughness: 0.22, metalness: midnight ? 0.4 : 0.15, clearcoat: 1, clearcoatRoughness: 0.08 }),
+  );
+  const lipMat = track(new THREE.MeshStandardMaterial({ color: midnight ? LIVERY.goldLight : '#e6e8eb', roughness: 0.18, metalness: 1 }));
   const darkMat = track(new THREE.MeshStandardMaterial({ color: '#0c0d10', roughness: 0.6, metalness: 0.3 }));
   const goldMat = track(new THREE.MeshStandardMaterial({ color: LIVERY.gold, roughness: 0.3, metalness: 0.9 }));
 

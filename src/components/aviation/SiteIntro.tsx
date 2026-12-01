@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import RunwayLoader from '@/components/ui/runway-loader';
+import { isReducedMotion } from '@/lib/motion';
 import { markIntroDone, trackReady, whenReady } from '@/lib/readiness';
 
 const SEEN_KEY = 'rm-runway-seen';
@@ -15,7 +16,7 @@ function shouldPlay(): boolean {
   const hash = window.location.hash;
   const onHome = !/^#(pmp|coaching|admin|support)/.test(hash);
   if (!onHome || /^\/admin\/?$/.test(window.location.pathname)) return false;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+  if (isReducedMotion()) return false;
   try {
     if (window.sessionStorage.getItem(SEEN_KEY)) return false;
   } catch {

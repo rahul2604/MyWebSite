@@ -8,6 +8,7 @@
  * - framer-motion is no longer needed: the two small effects it drove are CSS / transitions now.
  * - Honours prefers-reduced-motion, exposes a real progressbar to assistive tech, and cleans up timers.
  */
+import { isReducedMotion } from '@/lib/motion';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import planeTop from '@/assets/aircraft/top-right.webp';
 import { cn } from '@/lib/utils';
@@ -74,7 +75,7 @@ export default function RunwayLoader({
   const [progress, setProgress] = useState(0);
   const [phase, setPhase] = useState<Phase>('taxiing');
   const [cycle, setCycle] = useState(0);
-  const [reduced] = useState(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [reduced] = useState(() => typeof window !== 'undefined' && isReducedMotion());
 
   // Keep the latest values readable from the animation loop without restarting it.
   const readyRef = useRef(ready);

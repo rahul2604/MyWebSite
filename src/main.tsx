@@ -4,6 +4,7 @@ import App from './App';
 import './styles/tailwind.css';
 import './styles.css';
 import './styles/aviation.css';
+import './styles/flight.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

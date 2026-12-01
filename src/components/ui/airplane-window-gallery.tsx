@@ -9,6 +9,7 @@
  * - Copy works for touch ("Tap or click"), and the shared `cn` helper replaces the local `cx`.
  * Behaviour, props, keyboard support and reduced-motion handling are otherwise unchanged.
  */
+import { isReducedMotion, MOTION_EVENT } from '@/lib/motion';
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 
@@ -169,10 +170,14 @@ export const AirplaneWindowGallery = React.forwardRef<HTMLDivElement, AirplaneWi
 
   React.useEffect(() => {
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const onMotion = () => setReducedMotion(motion.matches);
+    const onMotion = () => setReducedMotion(isReducedMotion());
     onMotion();
     motion.addEventListener('change', onMotion);
-    return () => motion.removeEventListener('change', onMotion);
+    window.addEventListener(MOTION_EVENT, onMotion);
+    return () => {
+      motion.removeEventListener('change', onMotion);
+      window.removeEventListener(MOTION_EVENT, onMotion);
+    };
   }, []);
 
   // Only work (preload, autoplay, drift) while the gallery is on or near the screen.
