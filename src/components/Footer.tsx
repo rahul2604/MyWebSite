@@ -24,6 +24,11 @@ export function Footer() {
           </a>
         </div>
       </div>
+      <p className="container av-footer-note">
+        A personal website. Rahul works at Air India, but this site is not affiliated with or endorsed by Air India. The
+        aircraft shown are original 3D illustrations in an inspired red, white and gold livery, not an airline&apos;s
+        branding.
+      </p>
     </footer>
   );
 }

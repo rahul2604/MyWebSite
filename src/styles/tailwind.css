@@ -1,0 +1,84 @@
+/*
+ * Tailwind CSS v4 — utilities only.
+ *
+ * The site's existing pages (PMP learning path, coaching, support, admin) are styled with plain CSS
+ * that relies on browser defaults, so Tailwind's Preflight reset is deliberately NOT imported here.
+ * Layer order keeps Tailwind utilities above the site's base rules (see styles.css `@layer base`).
+ */
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* `dark:` follows the site's own theme class (set by useTheme), not the OS preference. */
+@custom-variant dark (&:where(.rm-dark, .rm-dark *));
+
+/*
+ * shadcn/ui colour tokens. They point at the site's design tokens (styles.css), so shadcn components
+ * pick up the aviation palette in both themes. A section can re-point them locally (see .av-cabin).
+ */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-primary: var(--primary-ui);
+  --color-primary-foreground: var(--primary-ui-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-display: 'Outfit', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+/*
+ * Without Preflight, give shadcn-style components (marked with data-slot) the minimal reset they assume.
+ */
+@layer base {
+  [data-slot],
+  [data-slot] *,
+  [data-slot] ::before,
+  [data-slot] ::after {
+    box-sizing: border-box;
+    border: 0 solid;
+  }
+  [data-slot] button {
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+  [data-slot] p {
+    margin: 0;
+  }
+  [data-slot] img {
+    display: block;
+  }
+}
+
+/* Keyframes used by components/ui (runway loader). */
+@theme {
+  --animate-runway-flicker: runway-flicker 0.22s linear infinite;
+  --animate-runway-chase: runway-chase 1.4s ease-in-out infinite;
+  --animate-runway-blink: runway-blink 1.2s ease-in-out infinite;
+  @keyframes runway-flicker {
+    0%, 100% { opacity: 0.35; }
+    25% { opacity: 0.8; }
+    50% { opacity: 0.25; }
+    75% { opacity: 0.7; }
+  }
+  @keyframes runway-chase {
+    0%, 100% { opacity: 0.18; transform: scale(0.8); }
+    12% { opacity: 1; transform: scale(1.15); }
+    30% { opacity: 0.25; transform: scale(0.9); }
+  }
+  @keyframes runway-blink {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 1; }
+  }
+}
