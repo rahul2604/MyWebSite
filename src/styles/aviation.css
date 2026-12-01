@@ -1516,3 +1516,15 @@
     transition: none;
   }
 }
+
+/* Mid widths (small laptops, landscape tablets): keep the bar on one line. */
+.av-btn { white-space: nowrap; }
+@media (min-width: 860px) and (max-width: 1279px) {
+  .av-header .primary-nav { gap: clamp(12px, 1.6vw, 22px); letter-spacing: 0.12em; font-size: 11.5px; }
+}
+@media (min-width: 860px) and (max-width: 1179px) {
+  .av-header .header-cta-bar { display: none; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .av-hero-right .av-btn { padding: 0 20px; letter-spacing: 0.1em; }
+}
