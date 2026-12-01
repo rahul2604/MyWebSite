@@ -11,10 +11,10 @@ function initialTheme(): Theme {
   } catch {
     /* storage unavailable */
   }
-  return 'light';
+  return 'dark';
 }
 
-/** Light by default (whatever the OS theme); remembers the visitor's choice once they toggle. */
+/** Dark by default (the cinematic night-flight look); remembers the visitor's choice once they toggle. */
 export function useTheme() {
   const [theme, setTheme] = useState<Theme>(initialTheme);
 

@@ -163,7 +163,7 @@ export function Logo() {
       <text x="0" y="28" fill="currentColor" fontFamily="Outfit, sans-serif" fontWeight="700" fontSize="30" letterSpacing="-1">
         RM
       </text>
-      <path d="M14 33 C 34 30, 54 20, 72 10" stroke="#5B85F0" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+      <path d="M14 33 C 34 30, 54 20, 72 10" style={{ stroke: "var(--gold, #d9b872)" }} strokeWidth="2.4" fill="none" strokeLinecap="round" />
     </svg>
   );
 }
