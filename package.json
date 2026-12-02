@@ -13,22 +13,13 @@
     "pmp:check": "node scripts/pmp-content-report.ts && node scripts/pmp-build-source-stats.ts && node scripts/pmp-write-reports.ts"
   },
   "dependencies": {
-    "clsx": "^2.1.1",
-    "gsap": "^3.15.1",
-    "lucide-react": "^1.85.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "tailwind-merge": "^3.7.2",
-    "three": "^0.170.0"
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.3.5",
-    "@types/node": "^22.20.7",
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
-    "@types/three": "^0.170.0",
     "@vitejs/plugin-react": "^4.3.4",
-    "tailwindcss": "^4.3.5",
     "typescript": "~5.6.3",
     "vite": "^5.4.11",
     "wrangler": "^4.151.2"

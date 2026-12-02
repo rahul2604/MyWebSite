@@ -1,71 +1,58 @@
 /* ============ Theme tokens ============ */
-/* Aviation identity: deep ink and charcoal, warm ivory, a restrained flag-carrier red and brushed gold.
-   Every page (home, PMP, coaching, support, admin) reads these tokens, so they all share the palette. */
 .rm-dark {
-  --bg: #07080b; --bg-alt: #0c0d11; --surface: #111318; --surface-2: #14161c;
-  --field-bg: #0b0c10; --field-border: #2b2e36; --track: #1e2027;
-  --glass: rgba(12, 13, 17, 0.78); --glass-border: rgba(255, 255, 255, 0.1);
-  --accent-soft: rgba(200, 16, 46, 0.14); --accent-border: rgba(214, 62, 82, 0.36);
+  --bg: #060a12; --bg-alt: #0b1323; --surface: #0b1220; --surface-2: #0d1526;
+  --field-bg: #070c16; --field-border: #26334d; --track: #18233a;
+  --glass: rgba(15, 25, 44, 0.78); --glass-border: rgba(150, 175, 225, 0.2);
+  --accent-soft: rgba(61, 107, 234, 0.16); --accent-border: rgba(91, 133, 240, 0.3);
   --line: rgba(255, 255, 255, 0.06); --line-2: rgba(255, 255, 255, 0.08); --line-3: rgba(255, 255, 255, 0.07);
-  --line-strong: rgba(255, 255, 255, 0.16); --circle-border: #3a3d45; --ghost-border: rgba(232, 207, 148, 0.28);
-  --t-strong: #f7f3ec; --t-body-strong: #ece7df; --t-label: #d6d0c6; --t-body: #c2bcb2; --t-body-2: #b4aea4;
-  --t-muted: #a19b91; --t-muted-2: #8f897f; --t-eyebrow: #d9b872; --t-accent: #e8cf94; --t-faint: #726d65; --t-sep: #4b4740;
-  --primary: #c8102e; --primary-hover: #de2241;
-  --btn-alt-bg: #f7f3ec; --btn-alt-text: #0b0b0d; --btn-alt-hover: #ffffff;
+  --line-strong: rgba(255, 255, 255, 0.18); --circle-border: #34425e; --ghost-border: rgba(169, 194, 242, 0.28);
+  --t-strong: #ffffff; --t-body-strong: #eef2f8; --t-label: #c9d2e0; --t-body: #c3ccda; --t-body-2: #b7c2d4;
+  --t-muted: #a3afc4; --t-muted-2: #8e9ab0; --t-eyebrow: #8faae0; --t-accent: #a9c2f2; --t-faint: #6f80a0; --t-sep: #4e5f7e;
+  --primary: #3d6bea; --primary-hover: #4d7af2;
+  --btn-alt-bg: #ffffff; --btn-alt-text: #0a1220; --btn-alt-hover: #e3eaf7;
   --card-shadow: none;
-  --contact-bg: radial-gradient(ellipse 60% 90% at 50% 100%, #2a0d14 0%, #0c0d11 70%);
-  --link: #e8cf94; --link-hover: #ffffff; --nav: #d6d0c6; --nav-hover: #ffffff;
-  --ghost-hover-bg: rgba(255, 255, 255, 0.06); --ghost-hover-border: rgba(232, 207, 148, 0.55);
-  --lift-border: rgba(232, 207, 148, 0.4); --mod-hover: rgba(255, 255, 255, 0.05);
-  --mod-sel-bg: rgba(200, 16, 46, 0.14); --mod-sel-border: #d63e52; --focus: #e8cf94; --scroll: #2a2c33;
-  --badge-bg: rgba(217, 184, 114, 0.14); --badge-text: #e8cf94;
+  --contact-bg: radial-gradient(ellipse 50% 80% at 50% 100%, #15274a 0%, #0b1323 70%);
+  --link: #a9c2f2; --link-hover: #ffffff; --nav: #c9d2e0; --nav-hover: #ffffff;
+  --ghost-hover-bg: rgba(255, 255, 255, 0.06); --ghost-hover-border: rgba(169, 194, 242, 0.5);
+  --lift-border: rgba(140, 170, 232, 0.38); --mod-hover: rgba(255, 255, 255, 0.05);
+  --mod-sel-bg: rgba(61, 107, 234, 0.14); --mod-sel-border: #5b85f0; --focus: #8fb0f5; --scroll: #24314a;
+  --badge-bg: rgba(240, 180, 80, 0.14); --badge-text: #f2c77e;
   --ok-bg: rgba(80, 190, 140, 0.16); --ok-text: #7fddb0; --ok-border: rgba(80, 190, 140, 0.35);
   --err-text: #ff9b9b;
-  --toggle-bg: rgba(255, 255, 255, 0.06); --toggle-fg: #a19b91; --toggle-on-bg: rgba(255, 255, 255, 0.16); --toggle-on-fg: #ffffff;
-  --gold: #d9b872; --gold-soft: rgba(217, 184, 114, 0.16); --red: #c8102e; --ink: #07080b;
-  /* shadcn/ui tokens (see styles/tailwind.css) */
-  --background: #07080b; --foreground: #f7f3ec; --card: #111318; --card-foreground: #f7f3ec;
-  --muted: #1a1c22; --muted-foreground: #a19b91; --accent: #1e2027; --accent-foreground: #f7f3ec;
-  --primary-ui: #c8102e; --primary-ui-foreground: #ffffff; --border: rgba(255, 255, 255, 0.1); --ring: #e8cf94;
+  --toggle-bg: rgba(255, 255, 255, 0.06); --toggle-fg: #a3afc4; --toggle-on-bg: rgba(255, 255, 255, 0.16); --toggle-on-fg: #ffffff;
+  --hero-fallback: #0a1528; --hero-img: url('./assets/hero-sky-dark.svg');
   color-scheme: dark;
 }
 .rm-light {
-  --bg: #f7f4ee; --bg-alt: #efebe3; --surface: #ffffff; --surface-2: #fffdf9;
-  --field-bg: #ffffff; --field-border: #d3ccc0; --track: #e7e1d6;
-  --glass: rgba(250, 248, 243, 0.88); --glass-border: rgba(40, 30, 20, 0.1);
-  --accent-soft: #f8e7e9; --accent-border: #ebc3c9;
-  --line: #e6e0d6; --line-2: #e2dbd0; --line-3: #e6e0d6;
-  --line-strong: #d2cabd; --circle-border: #c4bbad; --ghost-border: #cfc5b5;
-  --t-strong: #121316; --t-body-strong: #1d1e22; --t-label: #3b3a37; --t-body: #4b4842; --t-body-2: #57534c;
-  --t-muted: #6a655d; --t-muted-2: #77716a; --t-eyebrow: #9e1027; --t-accent: #9e1027; --t-faint: #8a847a; --t-sep: #c3baab;
-  --primary: #b3122e; --primary-hover: #8f0d24;
-  --btn-alt-bg: #121316; --btn-alt-text: #ffffff; --btn-alt-hover: #2a2b30;
-  --card-shadow: 0 1px 2px rgba(40, 25, 10, 0.04), 0 10px 28px rgba(40, 25, 10, 0.07);
-  --contact-bg: linear-gradient(180deg, #efebe3 0%, #f3e6e2 100%);
-  --link: #9e1027; --link-hover: #6f0a1b; --nav: #3b3a37; --nav-hover: #121316;
-  --ghost-hover-bg: #f3eee6; --ghost-hover-border: #b39352;
-  --lift-border: #d8c39a; --mod-hover: #f6f2ea;
-  --mod-sel-bg: #faeef0; --mod-sel-border: #b3122e; --focus: #9e1027; --scroll: #d4ccbf;
-  --badge-bg: #f7ecd5; --badge-text: #7a5a12;
+  --bg: #ffffff; --bg-alt: #f1f5fa; --surface: #ffffff; --surface-2: #ffffff;
+  --field-bg: #ffffff; --field-border: #c5cedb; --track: #e3e8f0;
+  --glass: rgba(255, 255, 255, 0.9); --glass-border: rgba(15, 40, 90, 0.1);
+  --accent-soft: #eaf0fd; --accent-border: #c9d7f6;
+  --line: #e6eaf0; --line-2: #e3e8ef; --line-3: #e6eaf0;
+  --line-strong: #d3dae4; --circle-border: #b8c3d3; --ghost-border: #c3cedf;
+  --t-strong: #0b1b33; --t-body-strong: #14233d; --t-label: #334155; --t-body: #475569; --t-body-2: #4b5a70;
+  --t-muted: #5b6b82; --t-muted-2: #64748b; --t-eyebrow: #2557d6; --t-accent: #2557d6; --t-faint: #74839a; --t-sep: #b4bfce;
+  --primary: #2557d6; --primary-hover: #1e4bc0;
+  --btn-alt-bg: #0b1b33; --btn-alt-text: #ffffff; --btn-alt-hover: #1c3054;
+  --card-shadow: 0 1px 2px rgba(15, 30, 60, 0.04), 0 8px 24px rgba(15, 30, 60, 0.06);
+  --contact-bg: linear-gradient(180deg, #f1f5fa 0%, #e8eff9 100%);
+  --link: #2557d6; --link-hover: #163e9e; --nav: #334155; --nav-hover: #0b1b33;
+  --ghost-hover-bg: #f1f5fc; --ghost-hover-border: #8fa8e0;
+  --lift-border: #b9caee; --mod-hover: #f5f8fd;
+  --mod-sel-bg: #eef3fe; --mod-sel-border: #2557d6; --focus: #2557d6; --scroll: #c9d2de;
+  --badge-bg: #fff4dc; --badge-text: #8a5a00;
   --ok-bg: #e8f6ef; --ok-text: #146c43; --ok-border: #a9dcc2;
   --err-text: #b42318;
-  --toggle-bg: #ffffff; --toggle-fg: #6a655d; --toggle-on-bg: #f8e7e9; --toggle-on-fg: #9e1027;
-  --gold: #a5843f; --gold-soft: rgba(165, 132, 63, 0.14); --red: #b3122e; --ink: #07080b;
-  --background: #f7f4ee; --foreground: #121316; --card: #ffffff; --card-foreground: #121316;
-  --muted: #ece6dc; --muted-foreground: #6a655d; --accent: #e7e1d6; --accent-foreground: #121316;
-  --primary-ui: #b3122e; --primary-ui-foreground: #ffffff; --border: #dcd4c7; --ring: #9e1027;
+  --toggle-bg: #ffffff; --toggle-fg: #5b6b82; --toggle-on-bg: #eaf0fd; --toggle-on-fg: #2557d6;
+  --hero-fallback: #e3edf8; --hero-img: url('./assets/hero-sky-light.svg');
   color-scheme: light;
 }
 
 /* ============ Base ============ */
-@layer base {
-  *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--bg); }
-  img { max-width: 100%; }
-  a { color: var(--link); }
-  a:hover { color: var(--link-hover); }
-}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); }
+img { max-width: 100%; }
 
 .rm-root {
   background: var(--bg);
@@ -75,8 +62,13 @@
   line-height: 1.6;
   min-height: 100vh;
 }
-/* Smooth theme switches without putting a transition on every element (which fights animations). */
-.rm-root { transition: background-color 0.3s ease, color 0.3s ease; }
+.rm-root, .rm-root * {
+  transition-property: background-color, color, border-color, box-shadow, fill, stroke;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
+}
+a { color: var(--link); }
+a:hover { color: var(--link-hover); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
@@ -117,7 +109,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .btn-blue:hover {
   background: var(--primary-hover); color: #ffffff; transform: translateY(-2px);
-  box-shadow: 0 12px 34px rgba(200, 16, 46, 0.32);
+  box-shadow: 0 10px 30px rgba(61, 107, 234, 0.35);
 }
 .btn-ghost {
   background: transparent; border: 1px solid var(--ghost-border); color: var(--t-label); font-weight: 400;
@@ -578,7 +570,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .rm-root { transition: none !important; }
+  .rm-root, .rm-root * { transition: none !important; }
 }
 
 /* Free-session note on the home page coaching card */
